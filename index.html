@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-  <title>Delivery Runsheet & Manifest Pro — Myrtleford &amp; Bright</title>
+  <title>Delivery Runsheet &amp; Manifest — Myrtleford &amp; Bright</title>
   <style>
     /* ==========================================================================
        1. DESIGN TOKENS & BASE RESET (Zero external dependencies, offline-first)
@@ -80,7 +80,7 @@
     .app-header {
       background: linear-gradient(135deg, var(--navy-900) 0%, var(--navy-800) 100%);
       color: #ffffff;
-      padding: 14px 20px 0;
+      padding: 12px 20px 0;
       border-bottom: 3px solid var(--brand-amber);
       box-shadow: var(--shadow-md);
       position: sticky;
@@ -106,9 +106,9 @@
       border: 1px dashed rgba(255, 255, 255, 0.35);
       border-radius: var(--radius-md);
       padding: 6px 12px;
-      min-height: 52px;
-      min-width: 160px;
-      max-width: 240px;
+      min-height: 50px;
+      min-width: 145px;
+      max-width: 220px;
       transition: all 0.18s ease;
       position: relative;
       cursor: pointer;
@@ -120,8 +120,8 @@
     }
 
     .logo-slot img {
-      max-height: 40px;
-      max-width: 150px;
+      max-height: 38px;
+      max-width: 145px;
       object-fit: contain;
       border-radius: 4px;
       background: #ffffff;
@@ -170,7 +170,7 @@
 
     .header-title-block h1 {
       margin: 0;
-      font-size: 1.25rem;
+      font-size: 1.22rem;
       font-weight: 800;
       letter-spacing: 0.02em;
       text-transform: uppercase;
@@ -229,10 +229,10 @@
     .container {
       max-width: 1440px;
       margin: 0 auto;
-      padding: 18px 16px 60px;
+      padding: 16px 16px 60px;
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 16px;
     }
 
     .card {
@@ -265,12 +265,36 @@
     }
 
     /* ==========================================================================
-       4. RUNSHEET METADATA BAR & TEMPLATE CHIPS
+       4. RUN & ODOMETER DETAILS (4-Column x 2-Row Layout matching screenshot)
        ========================================================================== */
-    .meta-grid {
+    .meta-grid-4col {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      grid-template-columns: repeat(4, 1fr);
       gap: 12px;
+    }
+
+    @media (max-width: 900px) {
+      .meta-grid-4col {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 520px) {
+      .meta-grid-4col {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .meta-grid-3col {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 760px) {
+      .meta-grid-3col {
+        grid-template-columns: 1fr;
+      }
     }
 
     .field-group {
@@ -280,7 +304,7 @@
     }
 
     .field-label {
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.03em;
@@ -293,13 +317,13 @@
 
     .input-control {
       width: 100%;
-      min-height: 44px;
-      padding: 9px 12px;
+      min-height: 42px;
+      padding: 8px 12px;
       border: 1.5px solid var(--border-color);
       border-radius: var(--radius-sm);
       background: #ffffff;
       color: var(--text-main);
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       transition: border-color 0.15s, box-shadow 0.15s;
     }
 
@@ -315,17 +339,17 @@
       gap: 8px;
       flex-wrap: wrap;
       margin-bottom: 12px;
-      padding: 8px 12px;
+      padding: 7px 12px;
       background: var(--bg-subtle);
       border: 1px solid var(--border-light);
       border-radius: var(--radius-md);
     }
 
     .template-chip {
-      min-height: 36px;
-      padding: 5px 13px;
+      min-height: 32px;
+      padding: 4px 12px;
       border-radius: 999px;
-      font-size: 0.82rem;
+      font-size: 0.78rem;
       font-weight: 800;
       letter-spacing: 0.02em;
       border: 1.5px solid var(--border-color);
@@ -349,20 +373,20 @@
     .corridor-town-bar {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       flex-wrap: wrap;
       margin-top: 4px;
     }
 
     .town-quick-chip {
-      padding: 3px 9px;
-      border-radius: 6px;
-      font-size: 0.76rem;
+      padding: 2px 8px;
+      border-radius: 5px;
+      font-size: 0.73rem;
       font-weight: 700;
       background: #eff6ff;
       color: #1e40af;
       border: 1px solid #bfdbfe;
-      min-height: 28px;
+      min-height: 24px;
     }
 
     .town-quick-chip:hover {
@@ -377,22 +401,16 @@
     }
 
     /* ==========================================================================
-       5. KPI SUMMARY STRIP
+       5. KPI SUMMARY STRIP (3-Column Top Row + 2-Column Bottom Row like screenshot)
        ========================================================================== */
-    .kpi-grid {
+    .kpi-grid-5 {
       display: grid;
-      grid-template-columns: repeat(6, 1fr);
+      grid-template-columns: repeat(3, 1fr);
       gap: 12px;
     }
 
-    @media (max-width: 1200px) {
-      .kpi-grid {
-        grid-template-columns: repeat(3, 1fr);
-      }
-    }
-
-    @media (max-width: 640px) {
-      .kpi-grid {
+    @media (max-width: 680px) {
+      .kpi-grid-5 {
         grid-template-columns: repeat(2, 1fr);
       }
     }
@@ -407,11 +425,10 @@
     }
 
     .kpi-card.kpi-blue { border-left-color: #2563eb; }
-    .kpi-card.kpi-green { border-left-color: #16a34a; }
     .kpi-card.kpi-amber { border-left-color: #d97706; }
+    .kpi-card.kpi-green { border-left-color: #16a34a; }
     .kpi-card.kpi-purple { border-left-color: #7c3aed; }
     .kpi-card.kpi-teal { border-left-color: #0d9488; }
-    .kpi-card.kpi-emerald { border-left-color: #059669; }
 
     .odo-pill {
       display: inline-flex;
@@ -424,27 +441,14 @@
       background: #f0fdfa;
       color: #0f766e;
       border: 1.5px solid #99f6e4;
-      min-height: 44px;
+      min-height: 42px;
+      width: 100%;
     }
 
     .odo-pill.odo-warn {
       background: #fef2f2;
       color: #b91c1c;
       border-color: #fecaca;
-    }
-
-    .charge-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 12px;
-      border-radius: var(--radius-sm);
-      font-weight: 800;
-      font-size: 0.92rem;
-      background: #ecfdf5;
-      color: #065f46;
-      border: 1.5px solid #a7f3d0;
-      min-height: 44px;
     }
 
     .sync-box {
@@ -467,7 +471,7 @@
     .sync-status-dot.connected { background: #10b981; }
 
     /* ==========================================================================
-       6. QUICK-LOG ENTRY FORM & ADDITIONAL DELIVERIES STYLING
+       6. QUICK-LOG DELIVERY ENTRY FORM & ADDITIONAL DELIVERIES STYLING
        ========================================================================== */
     .form-grid {
       display: grid;
@@ -493,7 +497,7 @@
     }
 
     .kpi-label {
-      font-size: 0.73rem;
+      font-size: 0.72rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.04em;
@@ -527,7 +531,7 @@
       border: 1px solid #f59e0b;
       padding: 2px 9px;
       border-radius: 999px;
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.03em;
@@ -549,10 +553,10 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 2px 8px;
+      padding: 2px 7px;
       border-radius: 5px;
       font-family: var(--font-mono);
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       font-weight: 800;
       background: #f1f5f9;
       color: var(--navy-900);
@@ -586,11 +590,11 @@
       align-items: center;
       justify-content: center;
       gap: 7px;
-      min-height: 44px;
-      padding: 10px 16px;
+      min-height: 42px;
+      padding: 9px 15px;
       border-radius: var(--radius-sm);
       font-weight: 700;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       transition: all 0.15s ease;
       white-space: nowrap;
     }
@@ -646,34 +650,22 @@
     }
 
     .btn-sm {
-      min-height: 36px;
-      padding: 6px 11px;
-      font-size: 0.82rem;
+      min-height: 34px;
+      padding: 5px 11px;
+      font-size: 0.8rem;
     }
 
     .btn-icon-only {
-      min-width: 44px;
+      min-width: 42px;
       padding: 0 10px;
     }
 
-    /* Freight Tally Box (CTN / PLT / Extra) */
-    .freight-tally-box {
+    /* Freight Tally Sub-row inside Quick-Log Form */
+    .freight-inline-row {
       display: grid;
-      grid-template-columns: 1fr 1fr 1.35fr;
+      grid-template-columns: 76px 1fr;
       gap: 8px;
-      background: var(--bg-subtle);
-      border: 1.5px solid var(--border-light);
-      border-radius: var(--radius-md);
-      padding: 10px;
-    }
-
-    @media (max-width: 600px) {
-      .freight-tally-box {
-        grid-template-columns: 1fr 1fr;
-      }
-      .freight-tally-box > div:last-child {
-        grid-column: span 2;
-      }
+      align-items: center;
     }
 
     /* POD Photo & Signature Box */
@@ -737,7 +729,7 @@
     .sig-canvas-container {
       position: relative;
       width: 100%;
-      height: 115px;
+      height: 112px;
       background: #ffffff;
       border: 1.5px solid var(--border-color);
       border-radius: var(--radius-sm);
@@ -772,20 +764,20 @@
       background: #ffffff;
       border: 1.5px solid var(--border-color);
       border-radius: var(--radius-sm);
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 600;
       cursor: pointer;
       user-select: none;
     }
 
     .atl-toggle-label input[type="checkbox"] {
-      width: 18px;
-      height: 18px;
+      width: 17px;
+      height: 17px;
       accent-color: var(--brand-blue);
     }
 
     /* ==========================================================================
-       7. FILTER BAR & RESPONSIVE MANIFEST TABLE / CARDS
+       7. FILTER BAR & MANIFEST TABLE (Always visible table matching screenshot)
        ========================================================================== */
     .toolbar {
       display: flex;
@@ -803,14 +795,14 @@
     }
 
     .filter-pill {
-      padding: 7px 13px;
+      padding: 6px 13px;
       border-radius: 999px;
-      font-size: 0.83rem;
+      font-size: 0.82rem;
       font-weight: 700;
       background: var(--bg-subtle);
       color: var(--text-muted);
       border: 1px solid var(--border-color);
-      min-height: 36px;
+      min-height: 34px;
     }
 
     .filter-pill.active {
@@ -846,7 +838,7 @@
       gap: 5px;
       padding: 4px 9px;
       border-radius: 999px;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.02em;
@@ -875,25 +867,27 @@
       border-color: var(--status-returned-border);
     }
 
-    /* Desktop / Tablet Table */
+    /* Clean Horizontal-Scrollable Table (Matches Screenshot Columns) */
     .table-responsive {
       width: 100%;
       overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
       border: 1px solid var(--border-light);
       border-radius: var(--radius-md);
     }
 
     table.manifest-table {
       width: 100%;
+      min-width: 680px;
       border-collapse: collapse;
       text-align: left;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
     }
 
     table.manifest-table th {
       background: var(--navy-800);
       color: #ffffff;
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.04em;
@@ -915,17 +909,15 @@
       background: #f1f5f9;
     }
 
-    .num-cell {
+    .charge-pill {
       font-family: var(--font-mono);
       font-weight: 800;
-      text-align: center;
-      white-space: nowrap;
-    }
-
-    .charge-cell {
-      font-family: var(--font-mono);
-      font-weight: 800;
+      font-size: 0.76rem;
       color: #065f46;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      padding: 2px 7px;
+      border-radius: 5px;
       white-space: nowrap;
     }
 
@@ -936,8 +928,8 @@
     }
 
     .table-thumb {
-      width: 40px;
-      height: 40px;
+      width: 38px;
+      height: 38px;
       border-radius: 6px;
       object-fit: cover;
       border: 1.5px solid var(--border-color);
@@ -950,34 +942,11 @@
       gap: 4px;
       padding: 3px 7px;
       border-radius: 5px;
-      font-size: 0.73rem;
+      font-size: 0.72rem;
       font-weight: 700;
       background: #f1f5f9;
       border: 1px solid var(--border-color);
       color: var(--navy-800);
-    }
-
-    /* Mobile Card Stack View (< 768px) */
-    .mobile-cards {
-      display: none;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .delivery-mobile-card {
-      border: 1.5px solid var(--border-color);
-      border-radius: var(--radius-md);
-      padding: 14px;
-      background: #ffffff;
-      box-shadow: var(--shadow-sm);
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    @media (max-width: 820px) {
-      .table-responsive { display: none; }
-      .mobile-cards { display: flex; }
     }
 
     /* ==========================================================================
@@ -1125,8 +1094,8 @@
     .header-road-strip {
       position: relative;
       width: 100%;
-      height: 28px;
-      margin-top: 10px;
+      height: 26px;
+      margin-top: 8px;
       border-top: 1px dashed rgba(255, 255, 255, 0.22);
       overflow: hidden;
       pointer-events: none;
@@ -1155,7 +1124,7 @@
     }
 
     /* ==========================================================================
-       10. DEDICATED PRINT / A4 MANIFEST STYLESHEET (Matches Myrtleford & Bright Run Sheets)
+       10. DEDICATED PRINT / A4 MANIFEST STYLESHEET
        ========================================================================== */
     .print-only-sheet {
       display: none;
@@ -1384,11 +1353,11 @@
 
       <!-- Center Title -->
       <div class="header-title-block">
-        <h1>Daily Runsheet &amp; Manifest Pro</h1>
+        <h1>Delivery Runsheet &amp; Manifest</h1>
         <div class="subtitle">
           <span class="active-run-banner-pill" id="headerActiveRunPill">RUN: MYRTLEFORD</span>
           <span class="offline-pill"><span class="offline-dot"></span> Offline Ready &bull; Auto-Saved</span>
-          <span id="storageMeterText">Storage: 0%</span>
+          <span id="storageMeterText">Storage: 0% (0 KB)</span>
         </div>
       </div>
 
@@ -1430,21 +1399,21 @@
   </header>
 
   <!-- ========================================================================
-       MAIN APPLICATION WORKSPACE
+       MAIN APPLICATION WORKSPACE (MATCHING SCREENSHOT LAYOUT)
        ======================================================================== -->
   <main class="container no-print">
 
-    <!-- 1. RUNSHEET METADATA & REGIONAL RUN TEMPLATES -->
-    <section class="card" aria-label="Runsheet Details">
+    <!-- 1. RUN & ODOMETER DETAILS (4x2 Grid matching screenshot) -->
+    <section class="card" aria-label="Run and Odometer Details">
       <div class="card-header">
         <h2 class="card-title">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
-          Run, Template &amp; Odometer Details
+          Run &amp; Odometer Details
         </h2>
         <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
           <button type="button" class="btn btn-outline btn-sm" id="btnOpenCloudSyncHeader" title="Sync Senders, Receivers & Towns across devices">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"></path></svg>
-            Sync Directories
+            Sync Lists
           </button>
           <button type="button" class="btn btn-outline btn-sm" id="btnStampShiftEnd" title="Set Shift End to current time">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
@@ -1453,33 +1422,25 @@
         </div>
       </div>
 
-      <!-- Run Template Selector Bar (MYRTLEFORD / BRIGHT / CUSTOM) -->
+      <!-- Run Template Selector Bar -->
       <div class="template-preset-bar" role="group" aria-label="Runsheet Template Presets">
-        <span style="font-size:0.78rem; font-weight:800; text-transform:uppercase; color:var(--text-muted); letter-spacing:0.03em;">
+        <span style="font-size:0.74rem; font-weight:800; text-transform:uppercase; color:var(--text-muted); letter-spacing:0.03em;">
           Run Template:
         </span>
         <button type="button" class="template-chip active" data-run-template="MYRTLEFORD">MYRTLEFORD RUN</button>
         <button type="button" class="template-chip" data-run-template="BRIGHT">BRIGHT RUN</button>
         <button type="button" class="template-chip" data-run-template="CUSTOM">CUSTOM / OTHER</button>
-        <span id="templateHintText" style="font-size:0.8rem; color:var(--text-muted); margin-left:auto;">
+        <span id="templateHintText" style="font-size:0.78rem; color:var(--text-muted); margin-left:auto;">
           Alpine / Ovens Valley Corridor &bull; Default Town: Myrtleford
         </span>
       </div>
 
-      <div class="meta-grid">
+      <!-- 4-Column x 2-Row Metadata Grid (Matching Screenshot) -->
+      <div class="meta-grid-4col">
+        <!-- Row 1 -->
         <div class="field-group">
-          <label class="field-label" for="metaDate">Date</label>
+          <label class="field-label" for="metaDate">Run Date</label>
           <input type="date" id="metaDate" class="input-control" />
-        </div>
-        <div class="field-group">
-          <label class="field-label" for="metaRoute">Run / Sheet Title</label>
-          <input type="text" id="metaRoute" list="routePresetsDatalist" class="input-control" placeholder="e.g. MYRTLEFORD or BRIGHT" />
-          <datalist id="routePresetsDatalist">
-            <option value="MYRTLEFORD"></option>
-            <option value="BRIGHT"></option>
-            <option value="MYRTLEFORD & BRIGHT"></option>
-            <option value="WANGARATTA LOCAL"></option>
-          </datalist>
         </div>
         <div class="field-group">
           <label class="field-label" for="metaDriver">Driver Name</label>
@@ -1489,19 +1450,31 @@
           </datalist>
         </div>
         <div class="field-group">
+          <label class="field-label" for="metaRoute">Run / Route Name</label>
+          <input type="text" id="metaRoute" list="routePresetsDatalist" class="input-control" placeholder="e.g. MYRTLEFORD or BRIGHT" />
+          <datalist id="routePresetsDatalist">
+            <option value="MYRTLEFORD"></option>
+            <option value="BRIGHT"></option>
+            <option value="MYRTLEFORD & BRIGHT"></option>
+            <option value="WANGARATTA LOCAL"></option>
+          </datalist>
+        </div>
+        <div class="field-group">
           <label class="field-label" for="metaStart">Shift Start</label>
           <input type="time" id="metaStart" class="input-control" />
         </div>
+
+        <!-- Row 2 -->
         <div class="field-group">
           <label class="field-label" for="metaEnd">Shift End</label>
           <input type="time" id="metaEnd" class="input-control" />
         </div>
         <div class="field-group">
-          <label class="field-label" for="metaOdoStart">Start Odometer (km)</label>
+          <label class="field-label" for="metaOdoStart">Start Odometer (KM)</label>
           <input type="number" id="metaOdoStart" class="input-control" min="0" step="0.1" inputmode="decimal" placeholder="e.g. 142510" />
         </div>
         <div class="field-group">
-          <label class="field-label" for="metaOdoEnd">Finish Odometer (km)</label>
+          <label class="field-label" for="metaOdoEnd">Finish Odometer (KM)</label>
           <input type="number" id="metaOdoEnd" class="input-control" min="0" step="0.1" inputmode="decimal" placeholder="e.g. 142648" />
         </div>
         <div class="field-group">
@@ -1511,30 +1484,25 @@
       </div>
     </section>
 
-    <!-- 2. SUMMARY KPI STRIP -->
-    <section class="kpi-grid" aria-label="Runsheet Summary Metrics">
+    <!-- 2. SUMMARY KPI STRIP (3 Cards Top Row + 2 Cards Bottom Row matching screenshot) -->
+    <section class="kpi-grid-5" aria-label="Runsheet Summary Metrics">
       <div class="kpi-card kpi-blue">
         <div class="kpi-label">Scheduled Drops</div>
         <div class="kpi-value" id="kpiScheduledDrops">0</div>
-        <div class="kpi-sub" id="kpiScheduledSub">0 delivered</div>
+        <div class="kpi-sub" id="kpiScheduledSub">0 completed</div>
       </div>
       <div class="kpi-card kpi-amber">
         <div class="kpi-label">Additional Drops</div>
         <div class="kpi-value" id="kpiAdditionalDrops">0</div>
-        <div class="kpi-sub" id="kpiAdditionalSub">Extra / ad-hoc drops</div>
+        <div class="kpi-sub" id="kpiAdditionalSub">0 completed</div>
       </div>
       <div class="kpi-card kpi-green">
-        <div class="kpi-label">Total CTN &amp; PLT</div>
-        <div class="kpi-value" id="kpiTotalItems">0 CTN / 0 PLT</div>
-        <div class="kpi-sub" id="kpiFreightBreakdown">No extra oversized/skid/length</div>
-      </div>
-      <div class="kpi-card kpi-emerald">
-        <div class="kpi-label">Total Charges ($)</div>
-        <div class="kpi-value" id="kpiTotalCharge">$0.00</div>
-        <div class="kpi-sub" id="kpiChargeBreakdown">S: $0.00 &bull; R: $0.00</div>
+        <div class="kpi-label">Total Freight &amp; Charges</div>
+        <div class="kpi-value" id="kpiTotalItems">0</div>
+        <div class="kpi-sub" id="kpiFreightBreakdown">0 ctn &bull; 0 plt &bull; $0.00</div>
       </div>
       <div class="kpi-card kpi-purple">
-        <div class="kpi-label">PODs &amp; Signatures</div>
+        <div class="kpi-label">Photo PODs &amp; Signs</div>
         <div class="kpi-value" id="kpiPods">0</div>
         <div class="kpi-sub" id="kpiCompletionPct">0% overall completed</div>
       </div>
@@ -1545,7 +1513,7 @@
       </div>
     </section>
 
-    <!-- 3. QUICK-LOG DELIVERY ENTRY FORM (MATCHING ALL RUN SHEET COLUMNS) -->
+    <!-- 3. QUICK-LOG DELIVERY STOP FORM (Exact 2-column paired flow matching screenshot) -->
     <section class="card" id="entryFormCard" aria-label="Log Delivery Entry">
       <div class="card-header">
         <h2 class="card-title" id="formHeading">
@@ -1555,7 +1523,7 @@
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
           <button type="button" class="btn btn-outline btn-sm" id="btnManageLists">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
-            + Manage Directories
+            + Manage Lists
           </button>
           <button type="button" class="btn btn-outline btn-sm" id="btnResetForm">Clear Form</button>
         </div>
@@ -1565,7 +1533,7 @@
         <input type="hidden" id="editEntryId" value="" />
 
         <div class="form-grid">
-          <!-- Row 1: Drop Category & Optional Additional Reason -->
+          <!-- Row 1 Left: Run Section / Drop Type -->
           <div class="field-group col-span-6">
             <label class="field-label" for="entryCategory">Run Section / Drop Type *</label>
             <select id="entryCategory" class="input-control">
@@ -1574,22 +1542,10 @@
             </select>
           </div>
 
-          <div class="field-group col-span-6" id="additionalReasonGroup" style="display:none;">
-            <label class="field-label" for="entryReason">Additional Drop Reason / Charge Code</label>
-            <input type="text" id="entryReason" list="additionalReasonList" class="input-control" placeholder="e.g. Hot-Shot / Urgent, Unscheduled Add-On..." />
-            <datalist id="additionalReasonList">
-              <option value="Hot-Shot / Urgent"></option>
-              <option value="Unscheduled Add-On"></option>
-              <option value="Backhaul / Return"></option>
-              <option value="Missed Freight Re-delivery"></option>
-              <option value="Extra Carton / Split"></option>
-            </datalist>
-          </div>
-
-          <!-- Row 2: SENDER & RECEIVER -->
+          <!-- Row 1 Right: Sender / Pickup Branch -->
           <div class="field-group col-span-6">
             <label class="field-label" for="entrySender">
-              <span>SENDER *</span>
+              <span>Sender / Pickup Branch *</span>
               <span style="font-weight:500; text-transform:none; color:var(--text-light);">Select or type custom</span>
             </label>
             <div class="combo-row">
@@ -1599,9 +1555,23 @@
             </div>
           </div>
 
+          <!-- Conditional Reason / Type Field when Additional Delivery is selected -->
+          <div class="field-group col-span-12" id="additionalReasonGroup" style="display:none;">
+            <label class="field-label" for="entryReason">Additional Drop Reason / Charge Code</label>
+            <input type="text" id="entryReason" list="additionalReasonList" class="input-control" placeholder="e.g. Hot-Shot / Urgent, Unscheduled Add-On, Backhaul..." />
+            <datalist id="additionalReasonList">
+              <option value="Hot-Shot / Urgent"></option>
+              <option value="Unscheduled Add-On"></option>
+              <option value="Backhaul / Return"></option>
+              <option value="Missed Freight Re-delivery"></option>
+              <option value="Extra Carton / Split"></option>
+            </datalist>
+          </div>
+
+          <!-- Row 2 Left: Receiver / Workshop Account -->
           <div class="field-group col-span-6">
             <label class="field-label" for="entryReceiver">
-              <span>RECEIVER *</span>
+              <span>Receiver / Workshop Account *</span>
               <span style="font-weight:500; text-transform:none; color:var(--text-light);">Select or type custom</span>
             </label>
             <div class="combo-row">
@@ -1611,10 +1581,25 @@
             </div>
           </div>
 
-          <!-- Row 3: TOWN (with Ovens Valley Quick Chips) & PAYEE (S / R) & CHARGE ($) -->
+          <!-- Row 2 Right: Quantity & Freight Type (Matches screenshot side-by-side layout) -->
+          <div class="field-group col-span-6">
+            <label class="field-label" for="entryQty">Quantity &amp; Freight Type</label>
+            <div class="freight-inline-row">
+              <input type="number" id="entryQty" class="input-control" min="0" max="9999" value="1" inputmode="numeric" />
+              <select id="entryUnitType" class="input-control">
+                <option value="Carton">Carton (CTN)</option>
+                <option value="Pallet">Pallet (PLT)</option>
+                <option value="Oversized Pallet">Oversized Pallet</option>
+                <option value="Skid">Skid</option>
+                <option value="Length">Length</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Row 3 Left: Town (with Ovens Valley Quick Chips) -->
           <div class="field-group col-span-6">
             <label class="field-label" for="entryTown">
-              <span>TOWN *</span>
+              <span>Town *</span>
               <span style="font-weight:500; text-transform:none; color:var(--text-light);">Tap quick-pill or type</span>
             </label>
             <div class="combo-row">
@@ -1622,13 +1607,12 @@
               <datalist id="townDatalist"></datalist>
               <button type="button" class="btn btn-outline btn-icon-only" data-manage-tab="towns" title="Add/Edit Towns">+</button>
             </div>
-            <div class="corridor-town-bar" id="corridorTownChips" aria-label="Quick Town Selectors">
-              <!-- Populated dynamically based on active run template -->
-            </div>
+            <div class="corridor-town-bar" id="corridorTownChips" aria-label="Quick Town Selectors"></div>
           </div>
 
+          <!-- Row 3 Right: Payee (S / R) & Charge ($ AUD) -->
           <div class="field-group col-span-3">
-            <label class="field-label" for="entryPayee">PAYEE (S / R)</label>
+            <label class="field-label" for="entryPayee">Payee (S / R)</label>
             <select id="entryPayee" class="input-control">
               <option value="S">S &mdash; Sender Pays</option>
               <option value="R">R &mdash; Receiver Pays</option>
@@ -1638,38 +1622,13 @@
           </div>
 
           <div class="field-group col-span-3">
-            <label class="field-label" for="entryCharge">CHARGE ($ AUD)</label>
+            <label class="field-label" for="entryCharge">Charge ($ AUD)</label>
             <input type="number" id="entryCharge" class="input-control" min="0" step="0.01" inputmode="decimal" placeholder="0.00" />
           </div>
 
-          <!-- Row 4: CTN & PLT & Optional Specialized Units + DEL (Delivery Status) -->
-          <div class="field-group col-span-7" style="grid-column: span 7;">
-            <label class="field-label">Freight Tally: CTN (Cartons) &amp; PLT (Pallets)</label>
-            <div class="freight-tally-box">
-              <div>
-                <label class="field-label" for="entryCtn" style="font-size:0.7rem;">CTN (Cartons)</label>
-                <input type="number" id="entryCtn" class="input-control" min="0" max="9999" value="1" inputmode="numeric" />
-              </div>
-              <div>
-                <label class="field-label" for="entryPlt" style="font-size:0.7rem;">PLT (Pallets)</label>
-                <input type="number" id="entryPlt" class="input-control" min="0" max="999" value="0" inputmode="numeric" />
-              </div>
-              <div>
-                <label class="field-label" for="entryExtraQty" style="font-size:0.7rem;">Extra Unit (Optional)</label>
-                <div class="combo-row">
-                  <input type="number" id="entryExtraQty" class="input-control" style="max-width:74px;" min="0" max="999" value="0" inputmode="numeric" title="Optional specialized freight quantity" />
-                  <select id="entryExtraUnitType" class="input-control" aria-label="Specialized Freight Type">
-                    <option value="Oversized Pallet">Oversized Plt</option>
-                    <option value="Skid">Skid</option>
-                    <option value="Length">Length</option>
-                  </select>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="field-group col-span-5">
-            <label class="field-label" for="entryStatus">DEL (Delivery Status)</label>
+          <!-- Row 4: Delivery Status (Full 6 cols on left, matching screenshot) -->
+          <div class="field-group col-span-6">
+            <label class="field-label" for="entryStatus">Delivery Status</label>
             <select id="entryStatus" class="input-control">
               <option value="Delivered">&#10003; Delivered (Signed / Handed Over)</option>
               <option value="Left in Safe Place">&#9679; Left in Safe Place (ATL)</option>
@@ -1678,18 +1637,19 @@
             </select>
           </div>
 
-          <!-- Row 5: NAME (Signatory / Receiver Printed Name) & Delivery Notes -->
-          <div class="field-group col-span-5">
-            <label class="field-label" for="entryReceiverName">NAME (Receiver / Signatory Printed Name)</label>
-            <input type="text" id="entryReceiverName" class="input-control" placeholder="e.g. Dave, Sarah, Front Desk..." />
+          <!-- Row 4 Right: Signatory Printed Name -->
+          <div class="field-group col-span-6">
+            <label class="field-label" for="entryReceiverName">Signatory / Receiver Printed Name</label>
+            <input type="text" id="entryReceiverName" class="input-control" placeholder="e.g. Dave, Sarah, Front Counter..." />
           </div>
 
-          <div class="field-group col-span-7" style="grid-column: span 7;">
-            <label class="field-label" for="entryNotes">Delivery Notes / Safe Place Location</label>
-            <input type="text" id="entryNotes" class="input-control" placeholder="e.g. Left inside workshop roller door, or Depot docket #..." />
+          <!-- Row 5 Full Width: Delivery Notes / Safe Place Location -->
+          <div class="field-group col-span-12">
+            <label class="field-label" for="entryNotes">Delivery Notes / Safe Place Location / Receiver Note</label>
+            <input type="text" id="entryNotes" class="input-control" placeholder="e.g. Left at front counter with Dave, or Behind roller door..." />
           </div>
 
-          <!-- Row 6: Photo POD & Signature Pad (SIGN) -->
+          <!-- Row 6 Left: Photo Proof of Delivery (POD) -->
           <div class="field-group col-span-6">
             <label class="field-label">Photo Proof of Delivery (POD)</label>
             <div class="pod-box">
@@ -1705,10 +1665,11 @@
             </div>
           </div>
 
+          <!-- Row 6 Right: Receiver Signature -->
           <div class="field-group col-span-6">
             <div class="field-label">
-              <span>SIGN (Receiver Signature)</span>
-              <button type="button" class="btn btn-outline btn-sm" id="btnClearSig" style="min-height:28px; padding:2px 8px; font-size:0.75rem;">Clear Signature</button>
+              <span>Receiver Signature</span>
+              <button type="button" class="btn btn-outline btn-sm" id="btnClearSig" style="min-height:26px; padding:2px 8px; font-size:0.74rem;">Clear Signature</button>
             </div>
             <div class="sig-wrapper" id="sigPadWrapper">
               <div class="sig-canvas-container" id="sigCanvasContainer">
@@ -1722,7 +1683,7 @@
             </label>
           </div>
 
-          <!-- Submit Button Row -->
+          <!-- Submit Button Row (Right-aligned matching screenshot) -->
           <div class="col-span-12" style="display:flex; justify-content:flex-end; gap:10px; margin-top:4px;">
             <button type="submit" class="btn btn-primary" id="btnSubmitEntry">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
@@ -1733,14 +1694,14 @@
       </form>
     </section>
 
-    <!-- 4. LIVE RUNSHEET TABLE & MOBILE CARD LIST (STANDARD RUN) -->
+    <!-- 4. STANDARD RUN MANIFEST TABLE (Exact Columns & Layout matching screenshot) -->
     <section class="card" aria-label="Standard Run Manifest Log">
       <div class="card-header">
         <h2 class="card-title">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
-          Standard Run Sheet (<span id="manifestCountBadge">0</span>)
+          Standard Run Manifest ( <span id="manifestCountBadge">0</span> )
         </h2>
-        <span style="font-size:0.82rem; font-weight:700; color:var(--text-muted);" id="standardSubtotalText">0 drops &bull; 0 CTN &bull; 0 PLT &bull; $0.00</span>
+        <span style="font-size:0.82rem; font-weight:700; color:var(--text-muted);" id="standardSubtotalText">0 drops &bull; 0 carton</span>
       </div>
 
       <!-- Search & Status Filter Bar -->
@@ -1755,29 +1716,25 @@
 
         <div class="search-box">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-          <input type="search" id="searchManifestInput" class="input-control" placeholder="Search sender, receiver, town, name, notes..." />
+          <input type="search" id="searchManifestInput" class="input-control" placeholder="Search sender, receiver, town, reason, notes..." />
         </div>
       </div>
 
-      <!-- Desktop / iPad Table (Exact Runsheet Columns) -->
+      <!-- Standard Run Table (Exact Column Order matching screenshot) -->
       <div class="table-responsive">
         <table class="manifest-table">
           <thead>
             <tr>
               <th>#</th>
-              <th>Time</th>
-              <th style="text-align:center;">CTN</th>
-              <th style="text-align:center;">PLT</th>
-              <th>DEL</th>
-              <th>SENDER</th>
-              <th>RECEIVER</th>
-              <th style="text-align:center;">PAYEE</th>
+              <th>TIME</th>
+              <th>SENDER &rarr; RECEIVER</th>
               <th>TOWN</th>
-              <th>NAME</th>
-              <th>SIGN / POD</th>
-              <th>CHARGE</th>
-              <th>Notes</th>
-              <th style="text-align:right;">Actions</th>
+              <th>FREIGHT QTY &amp; TYPE</th>
+              <th>PAYEE / CHG</th>
+              <th>STATUS</th>
+              <th>POD / SIGN</th>
+              <th>NOTES</th>
+              <th style="text-align:right;">ACTIONS</th>
             </tr>
           </thead>
           <tbody id="manifestTableBody">
@@ -1785,23 +1742,18 @@
           </tbody>
         </table>
       </div>
-
-      <!-- Narrow Mobile Card Stack -->
-      <div class="mobile-cards" id="manifestMobileCards">
-        <!-- Populated via JS -->
-      </div>
     </section>
 
-    <!-- 4B. DEDICATED ADDITIONAL DELIVERIES SECTION (EXTRA / AD-HOC DROPS) -->
+    <!-- 4B. DEDICATED ADDITIONAL DELIVERIES SECTION (Matching Amber Header & Table) -->
     <section class="card additional-section-card" id="additionalDeliveriesSection" aria-label="Additional Deliveries Log">
       <div class="card-header" style="border-bottom-color:#fde68a;">
         <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
           <h2 class="card-title">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2.3"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg>
-            Additional Deliveries (<span id="additionalCountBadge">0</span>)
+            Additional Deliveries ( <span id="additionalCountBadge">0</span> )
           </h2>
           <span class="additional-badge">Extra / Ad-Hoc / Billable</span>
-          <span style="font-size:0.82rem; font-weight:700; color:#92400e;" id="additionalSubtotalText">0 drops &bull; 0 CTN &bull; 0 PLT &bull; $0.00</span>
+          <span style="font-size:0.82rem; font-weight:700; color:#92400e;" id="additionalSubtotalText">0 drops &bull; 0 carton</span>
         </div>
 
         <button type="button" class="btn btn-amber btn-sm" id="btnQuickLogAdditional">
@@ -1810,26 +1762,22 @@
         </button>
       </div>
 
-      <!-- Desktop / iPad Table for Additional Deliveries -->
+      <!-- Additional Deliveries Table (Exact Amber Header & Columns matching screenshot) -->
       <div class="table-responsive" style="border-color:#fde68a;">
         <table class="manifest-table">
           <thead>
             <tr>
               <th style="background:#78350f;">#</th>
-              <th style="background:#78350f;">Time</th>
-              <th style="background:#78350f; text-align:center;">CTN</th>
-              <th style="background:#78350f; text-align:center;">PLT</th>
-              <th style="background:#78350f;">DEL</th>
-              <th style="background:#78350f;">SENDER</th>
-              <th style="background:#78350f;">RECEIVER</th>
-              <th style="background:#78350f; text-align:center;">PAYEE</th>
+              <th style="background:#78350f;">TIME</th>
+              <th style="background:#78350f;">SENDER &rarr; RECEIVER</th>
               <th style="background:#78350f;">TOWN</th>
-              <th style="background:#78350f;">Reason</th>
-              <th style="background:#78350f;">NAME</th>
-              <th style="background:#78350f;">SIGN / POD</th>
-              <th style="background:#78350f;">CHARGE</th>
-              <th style="background:#78350f;">Notes</th>
-              <th style="background:#78350f; text-align:right;">Actions</th>
+              <th style="background:#78350f;">REASON / TYPE</th>
+              <th style="background:#78350f;">FREIGHT QTY &amp; TYPE</th>
+              <th style="background:#78350f;">PAYEE / CHG</th>
+              <th style="background:#78350f;">STATUS</th>
+              <th style="background:#78350f;">POD / SIGN</th>
+              <th style="background:#78350f;">NOTES</th>
+              <th style="background:#78350f; text-align:right;">ACTIONS</th>
             </tr>
           </thead>
           <tbody id="additionalTableBody">
@@ -1837,14 +1785,9 @@
           </tbody>
         </table>
       </div>
-
-      <!-- Narrow Mobile Card Stack for Additional Deliveries -->
-      <div class="mobile-cards" id="additionalMobileCards">
-        <!-- Populated via JS -->
-      </div>
     </section>
 
-    <!-- 4C. ADDITIONAL DELIVERIES RUN / ROUTE & SHIFT DETAILS -->
+    <!-- 4C. ADDITIONAL DELIVERIES RUN & SHIFT DETAILS (3-Column Grid matching screenshot) -->
     <section class="card additional-section-card" aria-label="Additional Deliveries Run and Shift Details">
       <div class="card-header" style="border-bottom-color:#fde68a;">
         <h2 class="card-title">
@@ -1860,7 +1803,7 @@
           </button>
         </div>
       </div>
-      <div class="meta-grid">
+      <div class="meta-grid-3col">
         <div class="field-group">
           <label class="field-label" for="metaAdditionalRoute">Additional Run / Route Name</label>
           <input type="text" id="metaAdditionalRoute" class="input-control" placeholder="e.g. Bright PM / Ad-Hoc Run" />
@@ -1876,7 +1819,7 @@
       </div>
     </section>
 
-    <!-- 5. END-OF-DAY (EOD) EXPORT, BACKUP & NEW DAY WORKFLOW -->
+    <!-- 5. END-OF-DAY (EOD) REPORTING & MANIFEST ARCHIVE (Matching screenshot button layout) -->
     <section class="card" aria-label="End of Day Reporting and Data Controls">
       <div class="card-header">
         <h2 class="card-title">
@@ -1892,7 +1835,7 @@
             Generate EOD PDF / Print
           </button>
 
-          <label class="atl-toggle-label" style="padding:6px 11px; font-size:0.82rem;" title="Print Additional Deliveries on its own separate page in the PDF">
+          <label class="atl-toggle-label" style="padding:7px 12px; font-size:0.84rem;" title="Print Additional Deliveries on its own separate page in the PDF">
             <input type="checkbox" id="printExtraSeparatePageCheck" checked />
             <span>Print Additional Deliveries on separate page</span>
           </label>
@@ -2050,7 +1993,7 @@
   </div>
 
   <!-- ========================================================================
-       MODAL 3: CUSTOM CONFIRMATION DIALOG (Replaces browser confirm())
+       MODAL 3: CUSTOM CONFIRMATION DIALOG
        ======================================================================== -->
   <div class="modal-backdrop" id="confirmModal" role="dialog" aria-modal="true">
     <div class="modal-dialog" style="max-width:440px;">
@@ -2235,9 +2178,7 @@
       function saveSyncConfig() {
         try {
           localStorage.setItem(SYNC_CONFIG_KEY, JSON.stringify(syncConfig));
-        } catch (_) {
-          // Ignore sync config persistence errors
-        }
+        } catch (_) {}
       }
 
       function saveState(triggerListSync = false) {
@@ -2268,9 +2209,7 @@
           if (meterEl) {
             meterEl.textContent = `Storage: ${pct}% (${(usedBytes / 1024).toFixed(0)} KB)`;
           }
-        } catch (_) {
-          // Ignore storage estimation errors
-        }
+        } catch (_) {}
       }
 
       /* ======================================================================
@@ -2441,7 +2380,6 @@
         const tpl = getActiveTemplateObj();
         const highlightedSet = new Set(tpl.highlightedTowns.map((t) => t.toLowerCase()));
 
-        // Combine highlighted corridor towns + any other saved towns up to 8 chips
         const orderedTowns = [
           ...tpl.highlightedTowns,
           ...appState.lists.towns.filter((t) => !highlightedSet.has(t.toLowerCase()))
@@ -2604,7 +2542,6 @@
           });
         });
 
-        // Sync active chip styling without overwriting user's saved route text
         const activeTplKey = appState.meta.template || 'MYRTLEFORD';
         document.querySelectorAll('[data-run-template]').forEach((chip) => {
           chip.classList.toggle('active', chip.getAttribute('data-run-template') === activeTplKey);
@@ -2699,7 +2636,7 @@
         try {
           showToast('Creating private GitHub Gist...');
           const payload = {
-            description: 'Delivery Runsheet & Manifest Pro - Shared Senders, Receivers & Towns',
+            description: 'Delivery Runsheet & Manifest - Shared Senders, Receivers & Towns',
             public: false,
             files: {
               'ovens-valley-runsheet-lists.json': {
@@ -3049,7 +2986,6 @@
           renderManageListModal();
         });
 
-        // Cloud Sync Controls
         document.getElementById('syncGithubToken').addEventListener('input', (e) => {
           syncConfig.token = e.target.value.trim();
           saveSyncConfig();
@@ -3161,7 +3097,6 @@
           reader.readAsText(file);
         });
 
-        // Add & Restore handlers
         const addItemHandler = () => {
           const input = document.getElementById('newListItemInput');
           const val = input.value.trim();
@@ -3268,7 +3203,7 @@
           if (!container) return;
           const dpr = Math.max(1, window.devicePixelRatio || 1);
           const width = container.clientWidth || 300;
-          const height = container.clientHeight || 115;
+          const height = container.clientHeight || 112;
           canvas.width = width * dpr;
           canvas.height = height * dpr;
           ctx.setTransform(1, 0, 0, 1, 0, 0);
@@ -3302,7 +3237,7 @@
           img.onload = () => {
             const container = document.getElementById('sigCanvasContainer');
             const w = container ? container.clientWidth : 300;
-            const h = container ? container.clientHeight : 115;
+            const h = container ? container.clientHeight : 112;
             ctx.drawImage(img, 0, 0, w, h);
             hasStrokes = true;
             const placeholder = document.getElementById('sigPlaceholderText');
@@ -3358,10 +3293,8 @@
         const tpl = getActiveTemplateObj();
         document.getElementById('deliveryForm').reset();
         document.getElementById('editEntryId').value = '';
-        document.getElementById('entryCtn').value = '1';
-        document.getElementById('entryPlt').value = '0';
-        document.getElementById('entryExtraQty').value = '0';
-        document.getElementById('entryExtraUnitType').value = 'Oversized Pallet';
+        document.getElementById('entryQty').value = '1';
+        document.getElementById('entryUnitType').value = 'Carton';
         document.getElementById('entryPayee').value = 'S';
         document.getElementById('entryCharge').value = '';
         document.getElementById('entryTown').value = tpl.defaultTown || '';
@@ -3387,16 +3320,33 @@
         `;
       }
 
+      function getEntryQtyAndUnit(entry) {
+        if (typeof entry.qty === 'number' && entry.unitType) {
+          return { qty: entry.qty, unitType: entry.unitType };
+        }
+        const ctn = Number(entry.ctn) || 0;
+        const plt = Number(entry.plt) || 0;
+        const extra = Number(entry.extraQty) || 0;
+        if (plt > 0 && ctn === 0) return { qty: plt, unitType: 'Pallet' };
+        if (extra > 0 && ctn === 0 && plt === 0) return { qty: extra, unitType: entry.extraUnitType || 'Oversized Pallet' };
+        return { qty: ctn || Number(entry.items) || 1, unitType: 'Carton' };
+      }
+
       function getEntryCtn(entry) {
-        if (typeof entry.ctn === 'number') return entry.ctn;
-        return Number(entry.items) || 0;
+        const { qty, unitType } = getEntryQtyAndUnit(entry);
+        if (unitType === 'Carton') return qty;
+        return typeof entry.ctn === 'number' ? entry.ctn : 0;
       }
 
       function getEntryPlt(entry) {
+        const { qty, unitType } = getEntryQtyAndUnit(entry);
+        if (unitType === 'Pallet') return qty;
         return typeof entry.plt === 'number' ? entry.plt : 0;
       }
 
       function getEntryExtraQty(entry) {
+        const { qty, unitType } = getEntryQtyAndUnit(entry);
+        if (unitType !== 'Carton' && unitType !== 'Pallet') return qty;
         return typeof entry.extraQty === 'number' ? entry.extraQty : 0;
       }
 
@@ -3405,9 +3355,16 @@
         return Number.isFinite(val) ? val : 0;
       }
 
+      function formatFreightSummary(entry) {
+        const { qty, unitType } = getEntryQtyAndUnit(entry);
+        return `${qty} ${unitType}${qty === 1 ? '' : 's'}`;
+      }
+
       function startEditEntry(entryId) {
         const entry = appState.entries.find((item) => item.id === entryId);
         if (!entry) return;
+
+        const { qty, unitType } = getEntryQtyAndUnit(entry);
 
         document.getElementById('editEntryId').value = entry.id;
         document.getElementById('entryCategory').value = entry.category === 'additional' ? 'additional' : 'standard';
@@ -3417,10 +3374,8 @@
         document.getElementById('entryTown').value = entry.town || '';
         document.getElementById('entryPayee').value = entry.payee || 'S';
         document.getElementById('entryCharge').value = getEntryCharge(entry) > 0 ? getEntryCharge(entry).toFixed(2) : '';
-        document.getElementById('entryCtn').value = getEntryCtn(entry);
-        document.getElementById('entryPlt').value = getEntryPlt(entry);
-        document.getElementById('entryExtraQty').value = getEntryExtraQty(entry);
-        document.getElementById('entryExtraUnitType').value = entry.extraUnitType || 'Oversized Pallet';
+        document.getElementById('entryQty').value = qty;
+        document.getElementById('entryUnitType').value = unitType;
         document.getElementById('entryStatus').value = entry.status || 'Delivered';
         document.getElementById('entryReceiverName').value = entry.receiverName || '';
         document.getElementById('entryNotes').value = entry.notes || '';
@@ -3512,10 +3467,12 @@
           const chargeRaw = parseFloat(document.getElementById('entryCharge').value);
           const charge = Number.isFinite(chargeRaw) && chargeRaw >= 0 ? Math.round(chargeRaw * 100) / 100 : 0;
 
-          const ctn = Math.max(0, parseInt(document.getElementById('entryCtn').value, 10) || 0);
-          const plt = Math.max(0, parseInt(document.getElementById('entryPlt').value, 10) || 0);
-          const extraQty = Math.max(0, parseInt(document.getElementById('entryExtraQty').value, 10) || 0);
-          const extraUnitType = document.getElementById('entryExtraUnitType').value || 'Oversized Pallet';
+          const qty = Math.max(0, parseInt(document.getElementById('entryQty').value, 10) || 0);
+          const unitType = document.getElementById('entryUnitType').value || 'Carton';
+          const ctn = unitType === 'Carton' ? qty : 0;
+          const plt = unitType === 'Pallet' ? qty : 0;
+          const extraQty = (unitType !== 'Carton' && unitType !== 'Pallet') ? qty : 0;
+          const extraUnitType = extraQty > 0 ? unitType : '';
 
           const status = document.getElementById('entryStatus').value;
           const receiverName = document.getElementById('entryReceiverName').value.trim();
@@ -3554,6 +3511,8 @@
                 town,
                 payee,
                 charge,
+                qty,
+                unitType,
                 ctn,
                 plt,
                 extraQty,
@@ -3578,6 +3537,8 @@
               town,
               payee,
               charge,
+              qty,
+              unitType,
               ctn,
               plt,
               extraQty,
@@ -3603,6 +3564,7 @@
          11. MANIFEST RENDERING, FILTERS, KPI METRICS & LIGHTBOX
          ====================================================================== */
       function summarizeListTotals(list) {
+        let totalUnits = 0;
         let totalCtn = 0;
         let totalPlt = 0;
         let totalExtra = 0;
@@ -3611,6 +3573,8 @@
         let receiverCharge = 0;
 
         list.forEach((e) => {
+          const { qty } = getEntryQtyAndUnit(e);
+          totalUnits += qty;
           totalCtn += getEntryCtn(e);
           totalPlt += getEntryPlt(e);
           totalExtra += getEntryExtraQty(e);
@@ -3622,6 +3586,7 @@
 
         return {
           drops: list.length,
+          totalUnits,
           totalCtn,
           totalPlt,
           totalExtra,
@@ -3695,13 +3660,8 @@
         document.getElementById('kpiAdditionalDrops').textContent = String(additionalEntries.length);
         document.getElementById('kpiAdditionalSub').textContent = `${addCompleted} completed`;
 
-        document.getElementById('kpiTotalItems').textContent = `${totals.totalCtn} CTN / ${totals.totalPlt} PLT`;
-        document.getElementById('kpiFreightBreakdown').textContent = totals.totalExtra > 0
-          ? `+ ${totals.totalExtra} extra oversized/skid/length`
-          : 'Carton & Pallet tally';
-
-        document.getElementById('kpiTotalCharge').textContent = formatCurrencyAUD(totals.totalCharge);
-        document.getElementById('kpiChargeBreakdown').textContent = `S: ${formatCurrencyAUD(totals.senderCharge)} \u2022 R: ${formatCurrencyAUD(totals.receiverCharge)}`;
+        document.getElementById('kpiTotalItems').textContent = `${totals.totalUnits}`;
+        document.getElementById('kpiFreightBreakdown').textContent = `${totals.totalCtn} ctn \u2022 ${totals.totalPlt} plt \u2022 ${formatCurrencyAUD(totals.totalCharge)}`;
 
         document.getElementById('kpiPods').textContent = String(podCount);
         document.getElementById('kpiCompletionPct').textContent = `${pct}% overall completed`;
@@ -3725,47 +3685,44 @@
         return `<div class="pod-indicators">${parts.join('')}</div>`;
       }
 
-      function renderManifestSection({ entries, tableBodyId, mobileCardsId, isAdditional }) {
+      function renderManifestSection({ entries, tableBodyId, isAdditional }) {
         const tbody = document.getElementById(tableBodyId);
-        const mobileWrap = document.getElementById(mobileCardsId);
-        const colSpan = isAdditional ? 15 : 14;
+        const colSpan = isAdditional ? 11 : 10;
 
         if (entries.length === 0) {
           const emptyMsg = isAdditional
             ? 'No additional / extra deliveries logged yet. Tap "+ Log Additional Delivery" above to record an ad-hoc stop.'
             : 'No standard run deliveries match the current filter.';
           tbody.innerHTML = `<tr><td colspan="${colSpan}" style="text-align:center; padding:24px; color:var(--text-light);">${emptyMsg}</td></tr>`;
-          mobileWrap.innerHTML = `<div style="text-align:center; padding:20px; color:var(--text-light); border:1px dashed var(--border-color); border-radius:var(--radius-md);">${emptyMsg}</div>`;
           return;
         }
 
         tbody.innerHTML = entries.map((entry, idx) => {
           const toggleLabel = isAdditional ? '&rarr; Run' : '+ Extra';
           const toggleTitle = isAdditional ? 'Move back to Standard Run' : 'Move to Additional Deliveries';
-          const ctn = getEntryCtn(entry);
-          const plt = getEntryPlt(entry);
-          const extraQty = getEntryExtraQty(entry);
           const chg = getEntryCharge(entry);
 
           return `
             <tr>
               <td style="font-weight:700; color:var(--text-muted);">${idx + 1}</td>
               <td style="white-space:nowrap; font-weight:600;">${escapeHtml(entry.timestamp || '')}</td>
-              <td class="num-cell">${ctn}</td>
-              <td class="num-cell">
-                ${plt}
-                ${extraQty > 0 ? `<div style="font-size:0.7rem; color:#475569; font-weight:600;">+${extraQty} ${escapeHtml(entry.extraUnitType || '')}</div>` : ''}
+              <td>
+                <div style="font-size:0.78rem; color:var(--text-muted);">${escapeHtml(entry.sender)}</div>
+                <div style="font-weight:800; color:var(--navy-900);">&rarr; ${escapeHtml(entry.receiver)}</div>
+                ${entry.receiverName ? `<div style="font-size:0.74rem; color:#475569;">Signatory: <strong>${escapeHtml(entry.receiverName)}</strong></div>` : ''}
+              </td>
+              <td style="font-weight:700; color:#1e40af; white-space:nowrap;">${escapeHtml(entry.town || '—')}</td>
+              ${isAdditional ? `<td>${entry.reason ? `<span class="reason-pill">${escapeHtml(entry.reason)}</span>` : '<span style="color:var(--text-light); font-size:0.8rem;">Ad-hoc</span>'}</td>` : ''}
+              <td style="font-weight:700; white-space:nowrap;">${escapeHtml(formatFreightSummary(entry))}</td>
+              <td style="white-space:nowrap;">
+                <div style="display:flex; align-items:center; gap:5px;">
+                  ${getPayeeBadgeHtml(entry.payee)}
+                  <span class="charge-pill">${formatCurrencyAUD(chg)}</span>
+                </div>
               </td>
               <td>${getStatusBadgeHtml(entry.status)}</td>
-              <td style="font-weight:600; color:var(--navy-800);">${escapeHtml(entry.sender)}</td>
-              <td style="font-weight:700; color:var(--navy-900);">${escapeHtml(entry.receiver)}</td>
-              <td style="text-align:center;">${getPayeeBadgeHtml(entry.payee)}</td>
-              <td style="font-weight:700; color:#1e40af;">${escapeHtml(entry.town || '—')}</td>
-              ${isAdditional ? `<td>${entry.reason ? `<span class="reason-pill">${escapeHtml(entry.reason)}</span>` : '<span style="color:var(--text-light); font-size:0.8rem;">Ad-hoc</span>'}</td>` : ''}
-              <td style="font-weight:600;">${escapeHtml(entry.receiverName || '—')}</td>
               <td>${buildPodIndicatorsHtml(entry)}</td>
-              <td class="charge-cell">${chg > 0 ? formatCurrencyAUD(chg) : '$0.00'}</td>
-              <td style="max-width:180px; font-size:0.82rem; color:var(--text-muted);">${escapeHtml(entry.notes || '—')}</td>
+              <td style="max-width:200px; font-size:0.82rem; color:var(--text-muted);">${escapeHtml(entry.notes || '—')}</td>
               <td style="text-align:right; white-space:nowrap;">
                 <div style="display:inline-flex; gap:5px;">
                   <button type="button" class="btn btn-outline btn-sm" data-toggle-cat="${entry.id}" title="${toggleTitle}">${toggleLabel}</button>
@@ -3774,50 +3731,6 @@
                 </div>
               </td>
             </tr>
-          `;
-        }).join('');
-
-        mobileWrap.innerHTML = entries.map((entry, idx) => {
-          const toggleLabel = isAdditional ? '&rarr; Move to Run' : '+ Move to Extra';
-          const ctn = getEntryCtn(entry);
-          const plt = getEntryPlt(entry);
-          const extraQty = getEntryExtraQty(entry);
-          const chg = getEntryCharge(entry);
-
-          return `
-            <div class="delivery-mobile-card" style="${isAdditional ? 'border-color:#f59e0b;' : ''}">
-              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-                <div>
-                  <span style="font-weight:800; color:var(--text-muted); margin-right:6px;">#${idx + 1}</span>
-                  <span style="font-size:0.85rem; font-weight:700; color:var(--navy-800);">${escapeHtml(entry.timestamp || '')}</span>
-                  <span style="margin-left:6px; font-size:0.82rem; font-weight:800; color:#1e40af;">&bull; ${escapeHtml(entry.town || '—')}</span>
-                </div>
-                ${getStatusBadgeHtml(entry.status)}
-              </div>
-
-              <div>
-                <div style="font-weight:800; font-size:1.02rem; color:var(--navy-900);">${escapeHtml(entry.receiver)}</div>
-                <div style="font-size:0.84rem; color:var(--text-muted);">From: ${escapeHtml(entry.sender)}</div>
-                <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-top:6px;">
-                  <span class="mono-code" style="background:#f1f5f9; padding:2px 7px; border-radius:4px; font-weight:800; font-size:0.8rem;">CTN: ${ctn} | PLT: ${plt}${extraQty > 0 ? ` | +${extraQty} ${escapeHtml(entry.extraUnitType || '')}` : ''}</span>
-                  ${getPayeeBadgeHtml(entry.payee)}
-                  <span class="charge-cell">${formatCurrencyAUD(chg)}</span>
-                </div>
-                ${entry.receiverName ? `<div style="font-size:0.83rem; margin-top:4px; color:var(--navy-800);"><strong>Signatory Name:</strong> ${escapeHtml(entry.receiverName)}</div>` : ''}
-                ${isAdditional && entry.reason ? `<div style="margin-top:4px;"><span class="reason-pill">${escapeHtml(entry.reason)}</span></div>` : ''}
-              </div>
-
-              ${entry.notes ? `<div style="font-size:0.85rem; background:var(--bg-subtle); padding:7px 10px; border-radius:6px; color:var(--text-main);">${escapeHtml(entry.notes)}</div>` : ''}
-
-              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; border-top:1px solid var(--border-light); padding-top:8px;">
-                <div>${buildPodIndicatorsHtml(entry)}</div>
-                <div style="display:flex; gap:6px;">
-                  <button type="button" class="btn btn-outline btn-sm" data-toggle-cat="${entry.id}">${toggleLabel}</button>
-                  <button type="button" class="btn btn-outline btn-sm" data-edit-id="${entry.id}">Edit</button>
-                  <button type="button" class="btn btn-danger-outline btn-sm" data-del-id="${entry.id}">Del</button>
-                </div>
-              </div>
-            </div>
           `;
         }).join('');
       }
@@ -3830,22 +3743,20 @@
         const addTotals = summarizeListTotals(allAdditional);
 
         document.getElementById('manifestCountBadge').textContent = String(allStandard.length);
-        document.getElementById('standardSubtotalText').textContent = `${allStandard.length} drops \u2022 ${stdTotals.totalCtn} CTN \u2022 ${stdTotals.totalPlt} PLT \u2022 ${formatCurrencyAUD(stdTotals.totalCharge)}`;
+        document.getElementById('standardSubtotalText').textContent = `${allStandard.length} drops \u2022 ${stdTotals.totalUnits} carton${stdTotals.totalCharge > 0 ? ' \u2022 ' + formatCurrencyAUD(stdTotals.totalCharge) : ''}`;
 
         document.getElementById('additionalCountBadge').textContent = String(allAdditional.length);
-        document.getElementById('additionalSubtotalText').textContent = `${allAdditional.length} drops \u2022 ${addTotals.totalCtn} CTN \u2022 ${addTotals.totalPlt} PLT \u2022 ${formatCurrencyAUD(addTotals.totalCharge)}`;
+        document.getElementById('additionalSubtotalText').textContent = `${allAdditional.length} drops \u2022 ${addTotals.totalUnits} carton${addTotals.totalCharge > 0 ? ' \u2022 ' + formatCurrencyAUD(addTotals.totalCharge) : ''}`;
 
         renderManifestSection({
           entries: allStandard.filter(matchesSearchAndFilter),
           tableBodyId: 'manifestTableBody',
-          mobileCardsId: 'manifestMobileCards',
           isAdditional: false
         });
 
         renderManifestSection({
           entries: allAdditional.filter(matchesSearchAndFilter),
           tableBodyId: 'additionalTableBody',
-          mobileCardsId: 'additionalMobileCards',
           isAdditional: true
         });
 
@@ -3964,7 +3875,7 @@
           `TOTALS: ${allTotals.drops} Drops | ${allTotals.totalCtn} CTN | ${allTotals.totalPlt} PLT | Charges: ${formatCurrencyAUD(allTotals.totalCharge)}`,
           '----------------------------------------------------',
           '',
-          `SECTION 1: STANDARD RUN (${stdTotals.drops} drops | ${stdTotals.totalCtn} CTN | ${stdTotals.totalPlt} PLT | ${formatCurrencyAUD(stdTotals.totalCharge)})`
+          `SECTION 1: STANDARD RUN (${stdTotals.drops} drops | ${stdTotals.totalUnits} units | ${formatCurrencyAUD(stdTotals.totalCharge)})`
         ];
 
         if (standardEntries.length === 0) {
@@ -3976,13 +3887,13 @@
               e.signature ? 'Signed' : (e.atl ? 'ATL' : '')
             ].filter(Boolean).join(', ') || 'No POD';
             lines.push(
-              `  ${idx + 1}. [${e.timestamp || '--:--'}] CTN:${getEntryCtn(e)} PLT:${getEntryPlt(e)} | ${e.sender} -> ${e.receiver} (${e.town || '—'}) | Payee:${e.payee || 'S'} | ${formatCurrencyAUD(getEntryCharge(e))} | ${e.status}${e.receiverName ? ' | Name: ' + e.receiverName : ''} (${podTag})${e.notes ? ' | Note: ' + e.notes : ''}`
+              `  ${idx + 1}. [${e.timestamp || '--:--'}] ${formatFreightSummary(e)} | ${e.sender} -> ${e.receiver} (${e.town || '—'}) | Payee:${e.payee || 'S'} | ${formatCurrencyAUD(getEntryCharge(e))} | ${e.status}${e.receiverName ? ' | Name: ' + e.receiverName : ''} (${podTag})${e.notes ? ' | Note: ' + e.notes : ''}`
             );
           });
         }
 
         lines.push('');
-        lines.push(`SECTION 2: ADDITIONAL / EXTRA DELIVERIES (${addTotals.drops} drops | ${addTotals.totalCtn} CTN | ${addTotals.totalPlt} PLT | ${formatCurrencyAUD(addTotals.totalCharge)})`);
+        lines.push(`SECTION 2: ADDITIONAL / EXTRA DELIVERIES (${addTotals.drops} drops | ${addTotals.totalUnits} units | ${formatCurrencyAUD(addTotals.totalCharge)})`);
         if (m.additionalRoute || m.additionalStart || m.additionalEnd) {
           lines.push(`Additional Route/Run: ${m.additionalRoute || 'N/A'} | Additional Shift: ${m.additionalStart || '--:--'} to ${m.additionalEnd || '--:--'}`);
         }
@@ -3997,7 +3908,7 @@
             ].filter(Boolean).join(', ') || 'No POD';
             const reasonTag = e.reason ? ` [${e.reason}]` : '';
             lines.push(
-              `  ${idx + 1}. [${e.timestamp || '--:--'}]${reasonTag} CTN:${getEntryCtn(e)} PLT:${getEntryPlt(e)} | ${e.sender} -> ${e.receiver} (${e.town || '—'}) | Payee:${e.payee || 'S'} | ${formatCurrencyAUD(getEntryCharge(e))} | ${e.status}${e.receiverName ? ' | Name: ' + e.receiverName : ''} (${podTag})${e.notes ? ' | Note: ' + e.notes : ''}`
+              `  ${idx + 1}. [${e.timestamp || '--:--'}]${reasonTag} ${formatFreightSummary(e)} | ${e.sender} -> ${e.receiver} (${e.town || '—'}) | Payee:${e.payee || 'S'} | ${formatCurrencyAUD(getEntryCharge(e))} | ${e.status}${e.receiverName ? ' | Name: ' + e.receiverName : ''} (${podTag})${e.notes ? ' | Note: ' + e.notes : ''}`
             );
           });
         }
@@ -4037,7 +3948,7 @@
               <tr>
                 <td style="text-align:center;">${i + 1}</td>
                 <td style="text-align:center; font-weight:700;">${ctn}</td>
-                <td style="text-align:center; font-weight:700;">${plt}${extraQty > 0 ? `<br/><small>+${extraQty} ${escapeHtml(e.extraUnitType || '')}</small>` : ''}</td>
+                <td style="text-align:center; font-weight:700;">${plt}${extraQty > 0 ? `<br/><small>+${extraQty} ${escapeHtml(e.unitType || '')}</small>` : ''}</td>
                 <td>${escapeHtml(e.status)}<div style="font-size:7pt; color:#475569;">${escapeHtml(e.timestamp || '')}</div></td>
                 <td>${escapeHtml(e.sender)}</td>
                 <td><strong>${escapeHtml(e.receiver)}</strong></td>
@@ -4085,12 +3996,12 @@
 
           <div class="print-kpi-row">
             <div class="print-kpi-box"><strong>${allTotals.drops}</strong><br/><small>Total Drops (${standardEntries.length} Run + ${additionalEntries.length} Extra)</small></div>
-            <div class="print-kpi-box"><strong>${allTotals.totalCtn} CTN / ${allTotals.totalPlt} PLT</strong><br/><small>Total Freight Units</small></div>
+            <div class="print-kpi-box"><strong>${allTotals.totalCtn} CTN / ${allTotals.totalPlt} PLT</strong><br/><small>Total Freight Units (${allTotals.totalUnits})</small></div>
             <div class="print-kpi-box"><strong>${formatCurrencyAUD(allTotals.totalCharge)}</strong><br/><small>Total Charges (S: ${formatCurrencyAUD(allTotals.senderCharge)} | R: ${formatCurrencyAUD(allTotals.receiverCharge)})</small></div>
             <div class="print-kpi-box"><strong>${escapeHtml(odo.formatted)}</strong><br/><small>Total KMs</small></div>
           </div>
 
-          <!-- SECTION 1: STANDARD SCHEDULED RUN (Exact Columns from Myrtleford/Bright Sheet) -->
+          <!-- SECTION 1: STANDARD SCHEDULED RUN -->
           <div class="print-section-heading">Section 1: Standard Run Deliveries (${standardEntries.length} drops)</div>
           <table class="print-manifest-table">
             <thead>
@@ -4273,7 +4184,6 @@
           reader.readAsText(file);
         });
 
-        // Archive & Start New Day
         document.getElementById('btnStartNewDay').addEventListener('click', () => {
           openConfirm(
             'Archive & Start New Day?',
